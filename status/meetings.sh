@@ -97,25 +97,29 @@ display_popup() {
 		-S "fg=#eba0ac" \
 		-w50% \
 		-h50% \
+		-k \
 		-d '#{pane_current_path}' \
 		-T meeting \
-		icalBuddy \
-			--propertyOrder "datetime,title" \
-			--noCalendarNames \
-			--formatOutput \
-			--includeEventProps "title,datetime,notes,url,attendees" \
-			--includeOnlyEventsFromNowOn \
-			--limitItems 1 \
-			--excludeAllDayEvents \
-			--excludeCals "training" \
-			eventsToday
+		bash -c '
+			icalBuddy \
+				--propertyOrder "datetime,title" \
+				--noCalendarNames \
+				--formatOutput \
+				--includeEventProps "title,datetime,notes,url,attendees" \
+				--includeOnlyEventsFromNowOn \
+				--limitItems 1 \
+				--excludeAllDayEvents \
+				--excludeCals "training" \
+				eventsToday
+			echo
+			echo "press any key to close"
+		'
 }
 
 print_tmux_status() {
 	if [[ $minutes_till_meeting -lt $ALERT_IF_IN_NEXT_MINUTES \
 		&& $minutes_till_meeting -gt -60 ]]; then
-		echo "$NERD_FONT_MEETING \
-			$time $title ($minutes_till_meeting minutes)"
+		echo "$NERD_FONT_MEETING $time ${title:0:10}"
 	else
 		echo "$NERD_FONT_FREE"
 	fi
